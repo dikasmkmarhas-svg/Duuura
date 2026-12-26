@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #b8dfff, #ffd1e8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,.85);
+    border-radius: 25px;
+    padding: 30px 23px;
+    text-align: center;
+    box-shadow: 0 10px 40px #7899bc55;
+    animation: muncul 1s ease;
+}
+
+@keyframes muncul {
+    from {opacity:0; transform:translateY(30px)}
+    to {opacity:1; transform:translateY(0)}
+}
+
+.heart {
+    font-size: 65px;
+    animation: detak 1.3s infinite;
+}
+
+@keyframes detak {
+    50% {transform:scale(1.2)}
+}
+
+h1 {
+    color: #558acb;
+    margin: 15px 0;
+}
+
+p {
+    color: #666;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.primary {
+    background: #72b5ed;
+    color: white;
+}
+
+.yes {
+    background: #f38bbd;
+    color: white;
+}
+
+.no {
+    background: #91bce7;
+    color: white;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #c8dff7;
+    border-radius: 15px;
+    margin: 15px 0;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #ef9bc7;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.small {
+    font-size: 12px;
+    color: #999;
+}
+
+.float {
+    position: fixed;
+    bottom: -30px;
+    animation: naik 7s linear infinite;
+    pointer-events: none;
+    opacity: .6;
+}
+
+@keyframes naik {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="page active" id="page1">
+        <div class="heart">💗</div>
+        <h1>Hai, Kamu!</h1>
+        <p>
+            Ada sesuatu yang sudah lama ingin aku sampaikan.
+            Mungkin sederhana, tapi cukup berarti buatku.
+        </p>
+        <p>Bisakah kamu meluangkan sedikit waktu untuk membaca ini?</p>
+        <button class="primary" onclick="nextPage(2)">
+            Buka Pesan 💌
+        </button>
+    </div>
+
+    <div class="page" id="page2">
+        <div class="heart">🌷</div>
+        <h1>Untuk Kamu</h1>
+        <p>
+            Aku nggak tahu harus mulai dari mana.
+            Tapi satu hal yang pasti, mengenalmu adalah
+            salah satu hal menyenangkan yang aku rasakan.
+        </p>
+        <p>
+            Aku suka caramu tersenyum, caramu bercerita,
+            dan hal-hal kecil tentang dirimu.
+        </p>
+        <p>
+            Aku nggak ingin hanya menyimpan perasaan ini sendiri.
+            Jadi, hari ini aku ingin jujur...
+        </p>
+        <button class="primary" onclick="nextPage(3)">
+            Lanjutkan ❤️
+        </button>
+    </div>
+
+    <div class="page" id="page3">
+        <div class="heart">🥺💕</div>
+        <h1>Aku Punya Pertanyaan...</h1>
+        <p>
+            Maukah kamu menjadi seseorang yang spesial
+            dalam hidupku?
+        </p>
+        <p>
+            Aku ingin mengenalmu lebih dekat,
+            menjalani cerita bersama, dan saling memahami.
+        </p>
+
+        <button class="yes" onclick="pilih('TERIMA ❤️')">
+            TERIMA ❤️
+        </button>
+
+        <button class="no" onclick="pilih('TIDAK 💔')">
+            TIDAK 💔
+        </button>
+
+        <input
+            type="text"
+            id="alasan"
+            placeholder="Tulis alasanmu di sini..."
+        >
+
+        <button class="primary" onclick="kirim()">
+            Kirim Jawaban 💌
+        </button>
+
+        <p class="small">
+            Jawabanmu akan dikirim melalui WhatsApp.
+        </p>
+    </div>
+
+    <div class="page" id="page4">
+        <div class="heart">💖</div>
+        <h1>Terima Kasih!</h1>
+        <p>
+            Terima kasih sudah membaca dan memberikan jawaban.
+            Apa pun jawabanmu, aku menghargai keputusanmu.
+        </p>
+        <p>Semoga hari-harimu selalu menyenangkan 🌷</p>
+    </div>
+
+</div>
+
+<script>
+let jawaban = "";
+
+function nextPage(n) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById("page" + n).classList.add("active");
+}
+
+function pilih(value) {
+    jawaban = value;
+    document.querySelector(".yes").style.opacity =
+        value.includes("TERIMA") ? "1" : ".6";
+    document.querySelector(".no").style.opacity =
+        value.includes("TIDAK") ? "1" : ".6";
+}
+
+function kirim() {
+    if (!jawaban) {
+        alert("Pilih jawaban terlebih dahulu ya 💗");
+        return;
+    }
+
+    let alasan = document.getElementById("alasan").value.trim();
+
+    let pesan =
+        "Hai! Aku sudah membaca pesanmu 💗\n\n" +
+        "Jawabanku: " + jawaban + "\n" +
+        "Alasanku: " + (alasan || "Tidak ada alasan tambahan.");
+
+    let nomor = "628977360811";
+
+    let url = "https://wa.me/" + nomor +
+              "?text=" + encodeURIComponent(pesan);
+
+    window.open(url, "_blank");
+
+    nextPage(4);
+}
+
+// Animasi hati
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "float";
+    heart.innerHTML = ["💗","💕","💙","🌸"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}, 700);
+</script>
+
+</body>
+</html>
